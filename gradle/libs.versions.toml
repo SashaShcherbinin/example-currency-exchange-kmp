@@ -1,0 +1,68 @@
+[versions]
+android-gradle = "9.5.3"
+android-compileSdk = "37"
+android-compileSdkMinor = "2"
+android-minSdk = "26"
+android-targetSdk = "37"
+compose-multiplatform = "1.13.0"
+coroutines = "1.11.0"
+koin = "4.2.2"
+kotlin = "2.5.0"
+ktor = "3.6.3"
+lifecycle = "2.11.0"
+
+[libraries]
+gradle-android = { module = "com.android.tools.build:gradle", version.ref = "android-gradle" }
+gradle-kotlin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
+gradle-kotlin-compose = { module = "org.jetbrains.kotlin.plugin.compose:org.jetbrains.kotlin.plugin.compose.gradle.plugin", version.ref = "kotlin" }
+gradle-compose-compiler = { module = "org.jetbrains.compose:org.jetbrains.compose.gradle.plugin", version.ref = "compose-multiplatform" }
+
+compose-mpp-animation = { module = "org.jetbrains.compose.animation:animation", version.ref = "compose-multiplatform" }
+compose-mpp-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "compose-multiplatform" }
+compose-mpp-material3 = { module = "org.jetbrains.compose.material3:material3", version = "1.9.0" }
+compose-mpp-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "compose-multiplatform" }
+compose-mpp-ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "compose-multiplatform" }
+compose-mpp-ui-tooling-preview = { module = "org.jetbrains.compose.ui:ui-tooling-preview", version.ref = "compose-multiplatform" }
+compose-navigation3-runtime = { module = "androidx.navigation3:navigation3-runtime", version = "1.2.2" }
+compose-navigation3-ui = { module = "org.jetbrains.androidx.navigation3:navigation3-ui", version = "1.2.0" }
+
+lifecycle-viewmodel = { module = "org.jetbrains.androidx.lifecycle:lifecycle-viewmodel", version.ref = "lifecycle" }
+lifecycle-viewmodel-navigation3 = { module = "org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-navigation3", version.ref = "lifecycle" }
+
+android-compose-activity = { module = "androidx.activity:activity-compose", version = "1.13.0" }
+
+coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
+coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutines" }
+kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version = "1.13.0" }
+
+koin-core = { module = "io.insert-koin:koin-core", version.ref = "koin" }
+koin-android = { module = "io.insert-koin:koin-android", version.ref = "koin" }
+koin-compose = { module = "io.insert-koin:koin-compose-viewmodel", version.ref = "koin" }
+
+ktor-client-core = { module = "io.ktor:ktor-client-core", version.ref = "ktor" }
+ktor-content-negotiation = { module = "io.ktor:ktor-client-content-negotiation", version.ref = "ktor" }
+ktor-logging = { module = "io.ktor:ktor-client-logging", version.ref = "ktor" }
+ktor-serialization-json = { module = "io.ktor:ktor-serialization-kotlinx-json", version.ref = "ktor" }
+ktor-client-mock = { module = "io.ktor:ktor-client-mock", version.ref = "ktor" }
+android-ktor-client = { module = "io.ktor:ktor-client-okhttp", version.ref = "ktor" }
+ios-ktor-client = { module = "io.ktor:ktor-client-darwin", version.ref = "ktor" }
+
+kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
+
+[plugins]
+app-library = { id = "app-library-module" }
+app-compose = { id = "app-compose-module" }
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+
+[bundles]
+network = [
+    "ktor-client-core",
+    "ktor-content-negotiation",
+    "ktor-logging",
+    "ktor-serialization-json",
+]
+
+test-common = [
+    "kotlin-test",
+    "coroutines-test",
+]
