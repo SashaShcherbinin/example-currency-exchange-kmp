@@ -10,7 +10,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import base.compose.navigation.LocalNavigator
-import feature.home.domain.navigation.NavHome
+import feature.dashboard.domain.navigation.NavDashboard
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
@@ -19,7 +19,7 @@ fun SplashScreen(viewModel: SplashViewModel = koinViewModel()) {
     LaunchedEffect(viewModel) {
         viewModel.event.collect { event ->
             when (event) {
-                SplashEvent.OpenHome -> navigator.navigate(NavHome, clearBackStack = true)
+                SplashEvent.OpenHome -> navigator.navigate(NavDashboard, clearBackStack = true)
             }
         }
     }

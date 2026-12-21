@@ -20,6 +20,10 @@ kotlin {
             implementation(projects.feature.splash.impl)
             implementation(projects.feature.home.api)
             implementation(projects.feature.home.impl)
+            implementation(projects.feature.account.impl)
+            implementation(projects.feature.currency.impl)
+            implementation(projects.feature.dashboard.api)
+            implementation(projects.feature.dashboard.impl)
 
             implementation(libs.koin.core)
             implementation(libs.koin.compose)

@@ -10,6 +10,6 @@ kotlin {
 
         implementation(projects.base.compose)
         implementation(projects.feature.splash.api)
-        implementation(projects.feature.home.api)
+        implementation(projects.feature.dashboard.api)
     }
 }

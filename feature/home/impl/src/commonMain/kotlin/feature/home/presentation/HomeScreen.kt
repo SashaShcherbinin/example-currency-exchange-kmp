@@ -11,12 +11,14 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import base.compose.navigation.LocalNavigator
 import base.compose.view.ErrorView
 import base.compose.view.LoadingView
 import feature.home.domain.entity.ExchangeRates
@@ -29,7 +31,13 @@ fun HomeScreen(viewModel: HomeViewModel = koinViewModel()) {
     val state by viewModel.state.collectAsState()
     Scaffold(
         topBar = {
-            TopAppBar(title = { Text("Exchange rates") })
+            val navigator = LocalNavigator.current
+            TopAppBar(
+                title = { Text("Exchange rates") },
+                navigationIcon = {
+                    TextButton(onClick = { navigator.popBackStack() }) { Text("Back") }
+                },
+            )
         },
     ) { padding ->
         val modifier = Modifier.padding(padding)
